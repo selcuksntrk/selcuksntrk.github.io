@@ -1,0 +1,242 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> From ML Models to AI Systems: What Changes in Production? | Selcuk Senturk </title> <meta name="author" content="Selcuk Senturk"> <meta name="description" content="How data, evaluation, latency, cost, and operations turn a machine learning model into a dependable AI system."> <meta name="keywords" content="Selcuk Senturk, AI/ML Engineer, IBM Expert Labs, AI agents, RAG systems, machine learning, deep learning, computer vision, NLP, LLMs, data science, production ML, portfolio, blog"> <meta property="og:site_name" content="Selcuk Senturk"> <meta property="og:type" content="article"> <meta property="og:title" content="Selcuk Senturk | From ML Models to AI Systems: What Changes in Production?"> <meta property="og:url" content="https://selcuks.com/blog/2026/from-ml-models-to-ai-systems/"> <meta property="og:description" content="How data, evaluation, latency, cost, and operations turn a machine learning model into a dependable AI system."> <meta property="og:image" content="https://selcuks.com/assets/img/prof_pic.jpg"> <meta property="og:locale" content="en"> <meta name="twitter:card" content="summary"> <meta name="twitter:title" content="From ML Models to AI Systems: What Changes in Production?"> <meta name="twitter:description" content="How data, evaluation, latency, cost, and operations turn a machine learning model into a dependable AI system."> <meta name="twitter:image" content="https://selcuks.com/assets/img/prof_pic.jpg"> <script type="application/ld+json">
+    {
+        "author":
+        {
+            "@type": "Person",
+            "name": "Selcuk Senturk"
+        },
+        "url": "https://selcuks.com/blog/2026/from-ml-models-to-ai-systems/",
+        "@type": "BlogPosting",
+        "description": "How data, evaluation, latency, cost, and operations turn a machine learning model into a dependable AI system.",
+        "headline": "From ML Models to AI Systems: What Changes in Production?",
+        
+        "sameAs": ["https://github.com/selcuksntrk","https://www.linkedin.com/in/selcuksntrk","https://twitter.com/selcuksntrk","https://medium.com/@selcuksntrk"],
+        
+        "name": "Selcuk Senturk",
+        "@context": "https://schema.org"
+    }
+  </script> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="/assets/img/gizmo.svg?v=33c42c6b04f313369d9516494c4dd2fd"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://selcuks.com/blog/2026/from-ml-models-to-ai-systems/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Selcuk</span> Senturk </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item active"> <a class="nav-link" href="/blog/">blog </a> </li> <li class="nav-item "> <a class="nav-link" href="/projects/">projects </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv/">CV </a> </li> <li class="nav-item "> <a class="nav-link" href="/repositories/">repositories </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">From ML Models to AI Systems: What Changes in Production?</h1> <p class="post-meta"> Created on September 12, 2026 by Selcuk Senturk </p> <p class="post-tags"> <a href="/blog/2026"> <i class="fa-solid fa-calendar fa-sm"></i> 2026 </a>   ·   <a href="/blog/tag/machine-learning"> <i class="fa-solid fa-hashtag fa-sm"></i> machine-learning</a>   <a href="/blog/tag/ml-systems"> <i class="fa-solid fa-hashtag fa-sm"></i> ml-systems</a>   <a href="/blog/tag/intelligent-systems"> <i class="fa-solid fa-hashtag fa-sm"></i> intelligent-systems</a>   ·   <a href="/blog/category/computer-science"> <i class="fa-solid fa-tag fa-sm"></i> computer-science</a> </p> </header> <article class="post-content"> <div id="table-of-contents"> <ul id="toc" class="section-nav"> <li class="toc-entry toc-h2"><a href="#a-model-is-one-part-of-the-service">A model is one part of the service</a></li> <li class="toc-entry toc-h2"><a href="#follow-one-customer-question">Follow one customer question</a></li> <li class="toc-entry toc-h2"><a href="#the-data-becomes-a-continuing-responsibility">The data becomes a continuing responsibility</a></li> <li class="toc-entry toc-h2"><a href="#evaluation-expands-to-the-whole-task">Evaluation expands to the whole task</a></li> <li class="toc-entry toc-h2"><a href="#speed-and-cost-belong-to-the-request">Speed and cost belong to the request</a></li> <li class="toc-entry toc-h2"><a href="#decide-what-happens-when-the-system-cannot-answer">Decide what happens when the system cannot answer</a></li> <li class="toc-entry toc-h2"><a href="#a-release-starts-an-operating-loop">A release starts an operating loop</a></li> <li class="toc-entry toc-h2"><a href="#what-to-build-first">What to build first</a></li> <li class="toc-entry toc-h2"><a href="#references">References</a></li> </ul> </div> <hr> <div id="markdown-content"> <p>A model gives a convincing answer in a demo. Then a customer asks the same kind of question in the live product, and the answer is wrong. The model has not changed. The information around it has.</p> <p>Imagine a support assistant answering this question: “Can I return an item I bought 45 days ago?” The store has extended its return window from 30 to 60 days, but the assistant still reads the old policy. It explains that outdated policy clearly and confidently.</p> <p>This is a fictional example, but it exposes the question this article explores: <strong>what has to work around a model before people can depend on its output?</strong></p> <p>My <a href="/blog/2024/introduction-to-machine-learning/">Introduction to Machine Learning</a> covered how models learn and generalize. Here, we follow the next step: connecting a model to real data, real users, and an ongoing service. You do not need experience running AI infrastructure to follow the example.</p> <h2 id="a-model-is-one-part-of-the-service">A model is one part of the service</h2> <p>A machine learning model uses patterns learned from data to produce an output: a category, a numerical prediction, or generated text. Using a trained model on an input is called <strong>inference</strong>.</p> <p>An AI system includes that model and the surrounding work needed to deliver a useful result. It obtains inputs, prepares them, calls the model, applies application rules, and returns something a person or another program can use. People also need to operate and maintain it.</p> <p>For a support ticket classifier, the model might predict “returns.” The system still needs to read the message, route it to the right queue, handle unavailable services, and let someone correct a mistake. A correct label does not help if the ticket never reaches the support team.</p> <p>These responsibilities existed before large language models. Sculley and colleagues described how data dependencies, interacting components, and feedback loops create maintenance problems in production ML systems in 2015. Their argument concerns the system around the algorithm, as well as the algorithm itself. <a href="https://research.google/pubs/hidden-technical-debt-in-machine-learning-systems/" rel="external nofollow noopener" target="_blank">Sculley et al., 2015</a></p> <p>A <strong>large language model</strong>, or <strong>LLM</strong>, can make the boundary less obvious because one model can perform many tasks through text instructions. Yet it still needs a surrounding application. A model that writes an answer does not, by that ability alone, know which customer records it may read.</p> <p>Berkeley researchers use the term <strong>compound AI system</strong> for an application in which models work with other components, such as search or external tools. A system can follow a fixed sequence; it does not need an autonomous agent or several models. <a href="https://bair.berkeley.edu/blog/2024/02/18/compound-ai-systems/" rel="external nofollow noopener" target="_blank">Zaharia et al., 2024</a></p> <p>The title’s move from “ML models” to “AI systems” is therefore a change in what we design and evaluate. Traditional ML also runs inside systems.</p> <h2 id="follow-one-customer-question">Follow one customer question</h2> <p>Return to the fictional store. For this example, assume that the new 60-day policy applies to this order and that we are explaining the time window, not checking every condition for a refund.</p> <p>A useful assistant needs information from two places: the customer’s order record and the applicable policy. Its language model supplies the ability to interpret and explain that information.</p> <p>One possible request path is:</p> <ol> <li> <strong>Check access.</strong> The application verifies who the customer is and whether they may access the requested order.</li> <li> <strong>Read the order.</strong> It obtains the purchase date and relevant order details from the store’s system.</li> <li> <strong>Find the policy.</strong> It retrieves the policy that applies to this order, including its effective date and relevant conditions.</li> <li> <strong>Prepare the model input.</strong> It combines the question, the permitted order information, the policy passages, and instructions for answering.</li> <li> <strong>Draft and check the answer.</strong> The model writes a response. Application code checks things it can verify directly, such as the response format and whether the cited document identifiers were actually retrieved.</li> <li> <strong>Respond or hand off.</strong> The application returns the answer, requests missing information, or sends the case to support.</li> </ol> <p>The combination of retrieving information and using it to generate a response is called <strong>retrieval-augmented generation</strong>, or <strong>RAG</strong>. Lewis and colleagues studied a model architecture that combined a retriever with a text generator. Today’s applications may implement that combination differently; the useful idea here is that the answer can use information fetched at request time. <a href="https://arxiv.org/abs/2005.11401" rel="external nofollow noopener" target="_blank">Lewis et al., 2020</a></p> <p>The diagram shows this example’s successful request path. Each arrow means “the next step”; the model occupies one step in the larger process.</p> <pre><code class="language-mermaid">flowchart TD
+    A["Customer question"] --&gt; B["Check access; read order"]
+    B --&gt; C["Find applicable policy"]
+    C --&gt; D["Prepare model input"]
+    D --&gt; E["Model drafts explanation"]
+    E --&gt; F["Check format and source IDs"]
+    F --&gt; G["Return answer with source"]
+</code></pre> <p><em>This illustrative path assumes access is permitted, required information is available, and response checks pass. Otherwise the application stops, clarifies, or hands off as described above. Document ingestion, logs, and service failures are discussed below.</em></p> <p>A format check cannot prove that an answer is true. A valid citation can still accompany an incorrect interpretation. In this example, application code can calculate the order’s age; checking a complicated policy interpretation may require a person. Those are different kinds of checks, and calling both “validation” should not hide the difference.</p> <p>Now the original failure becomes easier to locate. The model may have followed the supplied text accurately. The system failed because it supplied an obsolete policy.</p> <h2 id="the-data-becomes-a-continuing-responsibility">The data becomes a continuing responsibility</h2> <p>During development, a dataset is often a prepared snapshot. A live application needs a process that keeps its inputs usable as the world changes.</p> <p>For the assistant, policy documents must be collected, parsed into usable text, and made searchable. The searchable collection is often called an <strong>index</strong>. If the store edits a page but the index is never refreshed, the assistant can keep retrieving the previous version.</p> <p>A refresh alone is not enough if both versions remain searchable without dates or applicability information. The application needs to distinguish “this policy is newer” from “this policy applies to this order.”</p> <p>This suggests a concrete debugging order. If the answer says 30 days, inspect the retrieved passage first. If it contains the old rule, investigate document ingestion and policy selection. If it contains the correct 60-day rule but the answer still says 30, investigate how the input was assembled and how the model used it. Replacing the model addresses neither diagnosis automatically.</p> <p>There is a related problem in predictive ML: live inputs may differ from the examples used for development. A classifier trained on formal email messages might later receive short, informal chat messages. This is a <strong>distribution shift</strong>: the kinds of inputs, outputs, or relationships between them differ.</p> <p>The WILDS benchmark documents performance drops under real-world shifts across settings such as hospitals and camera locations. It supports the need to test beyond a convenient development dataset; it does not measure the support assistant in this article. <a href="https://proceedings.mlr.press/v139/koh21a.html" rel="external nofollow noopener" target="_blank">Koh et al., 2021</a></p> <p>A change in input patterns is a reason to investigate. It does not establish that accuracy fell or that retraining is the right repair. A broken parser, an outdated index, and a model that no longer fits its task require different interventions.</p> <h2 id="evaluation-expands-to-the-whole-task">Evaluation expands to the whole task</h2> <p>A model test asks whether the model performs well on selected examples. A system test asks whether the entire application delivers the intended result under relevant conditions.</p> <p>Breck and colleagues’ <em>ML Test Score</em> organizes production checks across data, model development, infrastructure, and monitoring. It also calls for checking whether offline measurements relate to actual user-facing outcomes. Its specific rubric predates modern LLM assistants, but the broader testing distinction remains useful. <a href="https://research.google/pubs/the-ml-test-score-a-rubric-for-ml-production-readiness-and-technical-debt-reduction/" rel="external nofollow noopener" target="_blank">Breck et al., 2017</a></p> <p>For our assistant, the test set should express what a satisfactory response means. It need not require one exact sentence. For the 45-day order, an acceptable answer must use the applicable 60-day policy, explain the time window correctly, cite the source, and avoid promising a refund when other conditions have not been checked.</p> <p>Different checks answer different questions:</p> <table> <thead> <tr> <th>Check</th> <th>Question in the support example</th> </tr> </thead> <tbody> <tr> <td>Access and data</td> <td>Did the application use only records this customer may access?</td> </tr> <tr> <td>Retrieval</td> <td>Did it find the applicable policy and the passage needed to answer?</td> </tr> <tr> <td>Answer quality</td> <td>Does the explanation match the order information and the policy?</td> </tr> <tr> <td>Failure behavior</td> <td>Does missing information lead to clarification or a useful handoff?</td> </tr> <tr> <td>User outcome</td> <td>Did the customer get a correct next step, without an unsupported promise?</td> </tr> </tbody> </table> <p>Keep tests for individual components because they help locate failures. Also run the complete request path because individually working parts can interact incorrectly.</p> <p>Include ordinary questions and cases that challenge the assumptions: an old order, an ambiguous purchase date, a missing policy, a question in another supported language, and a request for somebody else’s order. Review those groups separately so a large number of easy questions does not hide a weak area.</p> <p>RAG also needs tests for how the model uses retrieved text. In <em>Lost in the Middle</em>, Liu and colleagues found that answer quality depended on where relevant information appeared in the context for the models and tasks they studied. This is a reason to test document selection and arrangement, rather than assume that adding more text guarantees a better answer. It is not a universal result about every current model. <a href="https://aclanthology.org/2024.tacl-1.9/" rel="external nofollow noopener" target="_blank">Liu et al., 2024</a></p> <p>For a small initial test set, people can inspect answers against the source passages. Automated checks can then take over clearly specified parts. Any automated judge used for harder judgments should itself be checked against human-reviewed examples; otherwise the evaluation introduces another unverified decision.</p> <h2 id="speed-and-cost-belong-to-the-request">Speed and cost belong to the request</h2> <p>The customer experiences the time from asking a question to receiving a usable answer. The model’s processing time is only part of that wait. Authentication, order lookup, policy retrieval, queueing, and response checks also take time.</p> <p>For steps that run one after another, their waiting times accumulate. If some steps run concurrently, the timing depends on which results later steps must wait for. Measuring only the model call can therefore miss the part that is actually slowing the product down.</p> <p>Track the distribution of response times as well as an average. The <strong>95th percentile</strong>, or <strong>p95</strong>, is a response-time threshold at or below which roughly 95% of the measured requests fall. It helps reveal delays that an average can conceal. Google’s SRE monitoring guidance explains why the slow end of a latency distribution matters, alongside traffic, errors, and resource saturation. <a href="https://sre.google/sre-book/monitoring-distributed-systems/" rel="external nofollow noopener" target="_blank">Ewaschuk, 2016</a></p> <p>For a streaming assistant, distinguish the first visible text from the completed answer. Starting to display words quickly does not tell us when the customer receives the information they need.</p> <p>Cost also extends beyond one model invocation. Count the paid or provisioned work used by the request: model calls, retrieval, retries, and relevant operating costs. Track human handling separately or include it with an explicit accounting rule.</p> <p>Suppose an assistant makes cheaper individual calls but often needs several attempts and a support handoff. A comparison based only on cost per call misses that work. A useful additional measure is total cost over a period divided by successfully completed tasks, with “success” defined in advance. This is an accounting choice for the application, not a benchmark result.</p> <p>The practical goal is to choose an acceptable combination of answer quality, response time, and cost for the task. Those budgets apply across the components, a design issue also discussed in the Berkeley article on compound systems. <a href="https://bair.berkeley.edu/blog/2024/02/18/compound-ai-systems/" rel="external nofollow noopener" target="_blank">Zaharia et al., 2024</a></p> <h2 id="decide-what-happens-when-the-system-cannot-answer">Decide what happens when the system cannot answer</h2> <p>A missing policy, a slow order service, and an unclear question are predictable situations. The product needs a response for each.</p> <p>If the order service is unavailable, the assistant should explain that it cannot currently check the order and offer a next step. It should not fill the gap with an invented purchase date. If the policy is ambiguous, the interface can show the relevant source and hand the case to support.</p> <p>Set limits on waiting and retries. A <strong>timeout</strong> limits how long the application waits for an operation; a retry makes another attempt. The appropriate limits depend on the operation and the user’s task. Retrying an information lookup and retrying an action that changes an order need different handling. If a refund was processed but its confirmation was lost, repeating the request could issue it twice unless the service recognizes it as the same operation.</p> <p>This becomes especially important when an assistant can take actions. Explaining a return policy and issuing a refund are different capabilities. In our example design, the application would enforce permissions and refund rules independently of generated text, and require the appropriate approval before an action.</p> <p>Retrieved content creates another failure path. A document can contain text that tries to instruct the model rather than inform it. This is <strong>indirect prompt injection</strong>. Greshake and colleagues demonstrated attacks that placed malicious instructions in material consumed by LLM applications. <a href="https://arxiv.org/abs/2302.12173" rel="external nofollow noopener" target="_blank">Greshake et al., 2023</a></p> <p>The design implication is to treat retrieved text as untrusted input and limit what the application can do with model output. Access controls belong before protected information reaches the model; action permissions belong at the tool or service boundary. A prompt that says “follow the rules” is not an access-control mechanism.</p> <h2 id="a-release-starts-an-operating-loop">A release starts an operating loop</h2> <p>Once people use the assistant, its operators need to understand both whether it is available and whether it is helping.</p> <p>Operational measurements reveal failed calls, slow requests, and overloaded resources. Content review answers a different question: did the customer receive correct guidance? A service can return a technically successful response containing the wrong answer.</p> <p>For the fictional 30-day answer, a useful request record would identify the model version, instruction version, retrieved policy IDs and versions, timings, and outcome of the application checks. This lets an operator distinguish an obsolete document from a bad interpretation.</p> <p>Record only what is needed for that investigation. Order details and customer messages may be sensitive; access restrictions and retention limits apply to diagnostic records too. The <em>ML Test Score</em> explicitly includes privacy controls for data pipelines and monitoring for changes in prediction quality. <a href="https://research.google/pubs/the-ml-test-score-a-rubric-for-ml-production-readiness-and-technical-debt-reduction/" rel="external nofollow noopener" target="_blank">Breck et al., 2017</a></p> <p>Version the parts that can change behavior. Depending on the application, these include the model, input preparation, instructions, retrieval configuration, document collection, and application rules. Keeping the same model does not mean the same system is running.</p> <p>Before introducing a change broadly, evaluate it on the saved cases. Where the risk permits, use a <strong>canary release</strong>: expose a limited portion of live traffic to the change, compare it with the existing version, and decide whether to continue. Google’s SRE workbook describes this as a way to discover release problems while limiting exposure. <a href="https://sre.google/workbook/canarying-releases/" rel="external nofollow noopener" target="_blank">Warner and Davidovič et al., 2018</a></p> <p>Plan how to stop or reverse the change, and assign someone to respond when the checks fail. Restoring an older application version is useful only if its dependencies still work and its behavior remains acceptable. Restoring an obsolete return policy would not be a successful recovery.</p> <p>Finally, decide how feedback enters future development. A customer’s positive rating is evidence about their experience, not proof that the policy answer was correct. If generated answers are later treated as training truth without checking them, mistakes can feed back into the system. Feedback loops are among the maintenance risks identified in the earlier technical-debt research. <a href="https://research.google/pubs/hidden-technical-debt-in-machine-learning-systems/" rel="external nofollow noopener" target="_blank">Sculley et al., 2015</a></p> <h2 id="what-to-build-first">What to build first</h2> <p>The example does not imply that every project needs a large platform. A batch classifier, a recommendation service, and an interactive assistant have different constraints. The amount of operational machinery should follow the task, consequences of failure, and scale.</p> <p>For a first useful version, write down the intended outcome and trace one request from input to result. For each step, identify the required data, a meaningful failure, and the behavior the user should see. Then establish a small set of representative tests, observe the live service, and make changes reversible where possible.</p> <p>In the support example, that means being able to explain why the assistant answered 30 or 60 days, detect when it uses the wrong policy, and give the customer a useful next step when the information is unavailable.</p> <p><strong>A good model provides a capability. A dependable AI system makes that capability useful under the conditions in which people actually use it.</strong></p> <h2 id="references">References</h2> <p>Research papers, an expert perspective, and engineering guidance serve different purposes here. None of them is presented as a measured evaluation of the fictional support assistant. Links and publication details were checked on 12 September 2026.</p> <ol> <li> <p>D. Sculley, Gary Holt, Daniel Golovin, Eugene Davydov, Todd Phillips, Dietmar Ebner, Vinay Chaudhary, Michael Young, Jean-François Crespo, and Dan Dennison. <strong>Hidden Technical Debt in Machine Learning Systems.</strong> <em>Advances in Neural Information Processing Systems 28</em>, 2015, pp. 2503–2511. <a href="https://research.google/pubs/hidden-technical-debt-in-machine-learning-systems/" rel="external nofollow noopener" target="_blank">Google Research record</a> · <a href="https://proceedings.neurips.cc/paper_files/paper/2015/file/86df7dcfd896fcaf2674f757a2463eba-Paper.pdf" rel="external nofollow noopener" target="_blank">Paper</a>.</p> </li> <li> <p>Eric Breck, Shanqing Cai, Eric Nielsen, Michael Salib, and D. Sculley. <strong>The ML Test Score: A Rubric for ML Production Readiness and Technical Debt Reduction.</strong> <em>2017 IEEE International Conference on Big Data</em>, 2017, pp. 1123–1132. <a href="https://doi.org/10.1109/BigData.2017.8258038" rel="external nofollow noopener" target="_blank">DOI: 10.1109/BigData.2017.8258038</a> · <a href="https://storage.googleapis.com/gweb-research2023-media/pubtools/4156.pdf" rel="external nofollow noopener" target="_blank">Author-hosted paper</a>.</p> </li> <li> <p>Matei Zaharia, Omar Khattab, Lingjiao Chen, Jared Quincy Davis, Heather Miller, Chris Potts, James Zou, Michael Carbin, Jonathan Frankle, Naveen Rao, and Ali Ghodsi. <strong>The Shift from Models to Compound AI Systems.</strong> <em>Berkeley Artificial Intelligence Research Blog</em>, 18 February 2024. Expert perspective; not a peer-reviewed benchmark. <a href="https://bair.berkeley.edu/blog/2024/02/18/compound-ai-systems/" rel="external nofollow noopener" target="_blank">Article</a>.</p> </li> <li> <p>Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir Karpukhin, Naman Goyal, Heinrich Küttler, Mike Lewis, Wen-tau Yih, Tim Rocktäschel, Sebastian Riedel, and Douwe Kiela. <strong>Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks.</strong> <em>NeurIPS 2020</em>. <a href="https://arxiv.org/abs/2005.11401" rel="external nofollow noopener" target="_blank">arXiv:2005.11401</a> (linked revision: v4, 2021).</p> </li> <li> <p>Pang Wei Koh, Shiori Sagawa, Henrik Marklund, Sang Michael Xie, Marvin Zhang, Akshay Balsubramani, Weihua Hu, Michihiro Yasunaga, Richard Lanas Phillips, Irena Gao, Tony Lee, Etienne David, Ian Stavness, Wei Guo, Berton Earnshaw, Imran Haque, Sara M Beery, Jure Leskovec, Anshul Kundaje, Emma Pierson, Sergey Levine, Chelsea Finn, and Percy Liang. <strong>WILDS: A Benchmark of in-the-Wild Distribution Shifts.</strong> <em>Proceedings of the 38th International Conference on Machine Learning</em>, PMLR 139, 2021, pp. 5637–5664. <a href="https://proceedings.mlr.press/v139/koh21a.html" rel="external nofollow noopener" target="_blank">Published paper and metadata</a> · <a href="https://arxiv.org/abs/2012.07421" rel="external nofollow noopener" target="_blank">arXiv:2012.07421</a>.</p> </li> <li> <p>Nelson F. Liu, Kevin Lin, John Hewitt, Ashwin Paranjape, Michele Bevilacqua, Fabio Petroni, and Percy Liang. <strong>Lost in the Middle: How Language Models Use Long Contexts.</strong> <em>Transactions of the Association for Computational Linguistics</em>, 12, 2024, pp. 157–173. <a href="https://doi.org/10.1162/tacl_a_00638" rel="external nofollow noopener" target="_blank">DOI: 10.1162/tacl_a_00638</a> · <a href="https://aclanthology.org/2024.tacl-1.9/" rel="external nofollow noopener" target="_blank">Published paper</a> · <a href="https://arxiv.org/abs/2307.03172" rel="external nofollow noopener" target="_blank">arXiv:2307.03172</a> (preprint first posted in 2023).</p> </li> <li> <p>Rob Ewaschuk; edited by Betsy Beyer. <strong>Monitoring Distributed Systems.</strong> Chapter 6 in <em>Site Reliability Engineering: How Google Runs Production Systems</em>, O’Reilly, 2016. Practitioner guidance. <a href="https://sre.google/sre-book/monitoring-distributed-systems/" rel="external nofollow noopener" target="_blank">Chapter</a>.</p> </li> <li> <p>Kai Greshake, Sahar Abdelnabi, Shailesh Mishra, Christoph Endres, Thorsten Holz, and Mario Fritz. <strong>Not what you’ve signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection.</strong> 2023. Citation here is to the arXiv preprint, v2, 5 May 2023. <a href="https://arxiv.org/abs/2302.12173v2" rel="external nofollow noopener" target="_blank">arXiv:2302.12173v2</a>.</p> </li> <li> <p>Alec Warner and Štěpán Davidovič, with Alex Hidalgo, Betsy Beyer, Kyle Smith, and Matt Duftler. <strong>Canarying Releases.</strong> Chapter 16 in <em>The Site Reliability Workbook: Practical Ways to Implement SRE</em>, O’Reilly, 2018. Practitioner guidance. <a href="https://sre.google/workbook/canarying-releases/" rel="external nofollow noopener" target="_blank">Chapter</a>.</p> </li> </ol> <p><em>AI assistance: AI tools assisted with source discovery, synthesis, drafting, and language editing. The support scenario and diagram are illustrative; no production benchmark or employer case study was conducted for this article.</em></p> </div> </article> <br> <hr> <br> <h2 class="text-3xl font-semibold mb-4 mt-12">Enjoy Reading This Article?</h2> <p class="mb-2">Here are some more articles you might like to read next:</p> <ul class="list-disc pl-7 my-3 space-y-2 marker:text-[var(--global-theme-color)]"> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/blog/2024/introduction-to-machine-learning/">Introduction to Machine Learning</a> </li> </ul> <p class="mb-2" style="margin-top: 1.5rem !important">Subscribe to be notified of future articles:</p> <div class="newsletter-form-container"> <form class="newsletter-form" action="https://app.loops.so/api/newsletter-form/cmke5fozh01qt0i50opekcxv8" method="POST" style="justify-content: flex-start"> <input class="newsletter-form-input" name="newsletter-form-input" type="email" placeholder="user@example.com" required=""> <button type="submit" class="newsletter-form-button" style="justify-content: flex-start">subscribe</button> <button type="button" class="newsletter-loading-button" style="justify-content: flex-start">Please wait...</button> </form> <div class="newsletter-success" style="justify-content: flex-start"> <p class="newsletter-success-message">You're subscribed!</p> </div> <div class="newsletter-error" style="justify-content: flex-start"> <p class="newsletter-error-message">Oops! Something went wrong, please try again</p> </div> <button class="newsletter-back-button" type="button" onmouseout='this.style.textDecoration="none"' onmouseover='this.style.textDecoration="underline"'> ← Back </button> </div> <noscript> <style>
+    .newsletter-form-container {
+      display: none;
+    }
+  </style> </noscript> <div id="giscus_thread" style="max-width: 930px; margin: 0 auto;"> <br> <script>
+    (function setupGiscus() {
+      function determineGiscusTheme() {
+        var theme = localStorage.getItem("theme") || document.documentElement.getAttribute("data-theme") || "system";
+if (theme === "dark") return "dark";
+if (theme === "light") return "light";
+var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+return prefersDark ? "dark" : "light";
+
+      }
+
+      var giscusTheme = determineGiscusTheme();
+      var attrs = {
+        src: "https://giscus.app/client.js",
+        "data-repo": "selcuksntrk/selcuksntrk.github.io",
+        "data-repo-id": "R_kgDOS_qLRQ",
+        "data-category": "Announcements",
+        "data-category-id": "DIC_kwDOS_qLRc4C_h9E",
+        "data-mapping": "pathname",
+        "data-strict": "0",
+        "data-reactions-enabled": "1",
+        "data-emit-metadata": "0",
+        "data-input-position": "bottom",
+        "data-theme": giscusTheme,
+        "data-lang": "en",
+        crossorigin: "anonymous",
+        async: true
+      };
+
+      var giscusScript = document.createElement("script");
+      Object.entries(attrs).forEach(function(entry) { giscusScript.setAttribute(entry[0], entry[1]); });
+      var host = document.getElementById("giscus_thread");
+      if (host) host.appendChild(giscusScript);
+    })();
+  </script> <noscript> Please enable JavaScript to view the <a href="http://giscus.app/?ref_noscript" rel="external nofollow noopener" target="_blank">comments powered by giscus.</a> </noscript> </div> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Selcuk Senturk. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer src="https://cdn.jsdelivr.net/npm/mermaid@10.7.0/dist/mermaid.min.js" integrity="sha256-TtLOdUA8mstPoO6sGvHIGx2ceXrrX4KgIItO06XOn8A=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/d3@7.8.5/dist/d3.min.js" integrity="sha256-1rA678n2xEx7x4cTZ5x4wpUCj6kUMZEZ5cxLSVSFWxw=" crossorigin="anonymous"></script> <script defer src="/assets/al_charts/js/mermaid-setup.js" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-ai-ml-blog",
+          title: "AI/ML Blog",
+          description: "Articles by Selcuk Senturk on AI, machine learning, LLMs, RAG systems, AI agents, and production ML engineering.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "nav-ai-ml-projects",
+          title: "AI/ML Projects",
+          description: "Selected AI/ML engineering projects by Selcuk Senturk, including AI agents, deep learning, anomaly detection, forecasting, and intelligent systems.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/projects/";
+          },
+        },{id: "nav-cv",
+          title: "CV",
+          description: "CV and professional profile of Selcuk Senturk, an AI and machine learning engineer focused on AI agents, RAG systems, computer vision, LLM applications, and production ML.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv/";
+          },
+        },{id: "nav-github-repositories",
+          title: "GitHub Repositories",
+          description: "Selected GitHub repositories by Selcuk Senturk, featuring AI agents, machine learning experiments, data science projects, and software engineering work.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/repositories/";
+          },
+        },{id: "post-from-ml-models-to-ai-systems-what-changes-in-production",
+        
+          title: "From ML Models to AI Systems: What Changes in Production?",
+        
+        description: "How data, evaluation, latency, cost, and operations turn a machine learning model into a dependable AI system.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/from-ml-models-to-ai-systems/";
+          
+        },
+      },{id: "post-introduction-to-machine-learning",
+        
+          title: "Introduction to Machine Learning",
+        
+        description: "Understanding the fundamentals of machine learning: types, learning modes, and main challenges.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2024/introduction-to-machine-learning/";
+          
+        },
+      },{id: "books-the-godfather",
+          title: 'The Godfather',
+          description: "",
+          section: "Books",handler: () => {
+              window.location.href = "/books/the_godfather/";
+            },},{id: "projects-p-mage-ai-agent",
+          title: 'P-Mage AI Agent',
+          description: "A GPT-4o-mini powered project planning AI agent that helps organize, plan, and manage projects efficiently.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/1_p_mage_ai_agent/";
+            },},{id: "projects-deep-steganography",
+          title: 'Deep Steganography',
+          description: "Neural networks that hide an image within another image, with a second model that extracts the hidden content.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/2_deep_steganography/";
+            },},{id: "projects-anomaly-detection",
+          title: 'Anomaly Detection',
+          description: "An early warning system for detecting anomalies in product metrics and helping teams respond before issues escalate.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/3_anomaly_detection/";
+            },},{id: "projects-time-series-forecasting",
+          title: 'Time Series Forecasting',
+          description: "Predictive models for business metrics that support planning by forecasting future trends in operational data.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/4_time_series_forecasting/";
+            },},{id: "teachings-data-science-fundamentals",
+          title: 'Data Science Fundamentals',
+          description: "This course covers the foundational aspects of data science, including data collection, cleaning, analysis, and visualization. Students will learn practical skills for working with real-world datasets.",
+          section: "Teachings",handler: () => {
+              window.location.href = "/teachings/data-science-fundamentals/";
+            },},{id: "teachings-introduction-to-machine-learning",
+          title: 'Introduction to Machine Learning',
+          description: "This course provides an introduction to machine learning concepts, algorithms, and applications. Students will learn about supervised and unsupervised learning, model evaluation, and practical implementations.",
+          section: "Teachings",handler: () => {
+              window.location.href = "/teachings/introduction-to-machine-learning/";
+            },},{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%73%65%6C%63%75%6B%73%6E%74%72%6B@%67%6D%61%69%6C.%63%6F%6D", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/selcuksntrk", "_blank");
+        },
+      },{
+        id: 'social-linkedin',
+        title: 'LinkedIn',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.linkedin.com/in/selcuksntrk", "_blank");
+        },
+      },{
+        id: 'social-x',
+        title: 'X',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://twitter.com/selcuksntrk", "_blank");
+        },
+      },{
+        id: 'social-medium',
+        title: 'Medium',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://medium.com/@selcuksntrk", "_blank");
+        },
+      },{
+        id: 'social-rss',
+        title: 'RSS Feed',
+        section: 'Socials',
+        handler: () => {
+          window.open("/feed.xml", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> <script defer src="/assets/al_newsletter/js/newsletter.js"></script> </body> </html>
