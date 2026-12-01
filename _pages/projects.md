@@ -4,7 +4,7 @@ title: AI/ML Projects
 nav_title: projects
 permalink: /projects/
 description: >
-  Selected AI/ML engineering projects by Selcuk Senturk, including AI agents, deep learning, anomaly detection, forecasting, and intelligent systems.
+  Selected AI/ML engineering projects by Selcuk Senturk, spanning inference performance, AI agents, computer vision, and hackathon builds.
 nav: true
 nav_order: 3
 display_categories: [AI/ML]

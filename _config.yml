@@ -179,16 +179,12 @@ newsletter:
 # -----------------------------------------------------------------------------
 
 collections:
-  books:
-    output: false
   news:
     defaults:
       layout: post
     output: true
   projects:
     output: true
-  teachings:
-    output: false
 
 # -----------------------------------------------------------------------------
 # Jekyll settings
@@ -227,39 +223,10 @@ exclude:
   - package.json
   - package-lock.json
   - test/
-  - _pages/about_einstein.md
-  - _pages/dropdown.md
-  - _pages/books.md
-  - _pages/news.md
-  - _pages/plugins.md
-  - _pages/profiles.md
-  - _pages/publications.md
-  - _pages/teaching.md
-  - assets/audio/
-  - assets/bibliography/
-  - assets/html/relativity.html
-  - assets/img/1.jpg
-  - assets/img/2.jpg
-  - assets/img/3.jpg
-  - assets/img/4.jpg
-  - assets/img/5.jpg
-  - assets/img/6.jpg
-  - assets/img/7.jpg
-  - assets/img/8.jpg
-  - assets/img/9.jpg
-  - assets/img/10.jpg
-  - assets/img/11.jpg
-  - assets/img/12.jpg
-  - assets/img/book_covers/
-  - assets/img/publication_preview/
-  - assets/img/rhino.png
-  - assets/img/template_error.png
-  - assets/jupyter/
-  - assets/json/table_data.json
-  - assets/plotly/
-  - assets/pdf/SelcukSenturkResume.pdf
+  - AGENTS.md
+  - CLAUDE.md
+  - requirements.txt
   - assets/rendercv/
-  - assets/video/
   - purgecss.config.js
   - README.md
   - readme_preview/
@@ -323,14 +290,6 @@ defaults:
       path: "assets"
     values:
       sitemap: false
-  - scope:
-      path: "_books"
-    values:
-      sitemap: false
-  - scope:
-      path: "_teachings"
-    values:
-      sitemap: false
 
 sass:
   style: compressed
@@ -368,8 +327,6 @@ jekyll-archives:
       year: "/blog/:year/"
       tags: "/blog/:type/:name/"
       categories: "/blog/:type/:name/"
-  books:
-    enabled: [] # disabled while the starter bookshelf is hidden from the public site.
 
 display_tags: ["machine-learning", "data-science", "intelligent-systems", "ml-systems"] # these tags will be displayed on the front page of your blog
 display_categories: ["computer-science"] # these categories will be displayed on the front page of your blog

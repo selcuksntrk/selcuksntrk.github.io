@@ -35,9 +35,9 @@
       "position": "AI and Machine Learning Engineer, Expert Labs",
       "startDate": "2025-10-01",
       "endDate": "",
-      "summary": "Developing enterprise AI applications and multi-agent systems using the IBM Watson X platform.",
+      "summary": "Developing enterprise AI applications and multi-agent systems using the IBM watsonx platform.",
       "highlights": [
-        "Implementing Watson Orchestrate for agent orchestration and Watsonx.ai for custom model development",
+        "Implementing watsonx Orchestrate for agent orchestration and watsonx.ai for custom model development",
         "Delivering comprehensive AI solutions, overseeing model development to production deployment and governance implementation"
       ]
     },
@@ -69,7 +69,7 @@
       "position": "Data Scientist",
       "startDate": "2023-06-01",
       "endDate": "2024-04-01",
-      "summary": "Developed large language model applications for document question answering, ensuring data governance compliance for top companies in Turkey.",
+      "summary": "Developed large language model applications for document question answering, ensuring data governance compliance for top companies in Turkiye.",
       "highlights": [
         "Consulted with major corporations on data governance strategies and implemented machine learning applications",
         "Utilized Docker for ML application deployment and created data dashboards for visualization using Streamlit"
@@ -82,7 +82,7 @@
       "endDate": "2023-02-01",
       "summary": "Developed a question answering system with NLP models, focusing on knowledge discovery from documents with AI.",
       "highlights": [
-        "Created data collection and processing pipelines, built reliable models, and worked on elastic search algorithm",
+        "Created data collection and processing pipelines, built reliable models, and worked on Elasticsearch-based search",
         "Contributed to accelerating knowledge discovery and improving search accuracy in a startup environment"
       ]
     },
@@ -91,7 +91,7 @@
       "position": "Data Science Intern",
       "startDate": "2022-08-01",
       "endDate": "2022-09-01",
-      "summary": "Developed a project to detect outliers in time series data using statistical techniques and Facebook's Prophet algorithm.",
+      "summary": "Developed a project to detect outliers in time series data using statistical techniques and Meta's Prophet library.",
       "highlights": ["Created a forecasting project for future predictions, gaining experience in research and development processes"]
     },
     {
@@ -113,7 +113,7 @@
       "summary": "Conducted PCA operation to reduce data size, optimizing machine learning model performance.",
       "highlights": [
         "Collaborated with researchers on a project for classifying customers' internet speed using machine learning",
-        "Worked remotely with Assoc. Seda Yanik and Prof.Dr. Neslihan Serap Sengor"
+        "Worked remotely with Assoc. Prof. Dr. Seda Yanik and Prof. Dr. Neslihan Serap Sengor"
       ]
     }
   ],
@@ -123,7 +123,7 @@
       "area": "Computer Science",
       "studyType": "Master of Science",
       "startDate": "2024-09-01",
-      "endDate": "2026-09-01"
+      "endDate": ""
     },
     {
       "institution": "Izmir Institute of Technology",
@@ -176,11 +176,21 @@
     },
     {
       "name": "Frameworks and Tools",
-      "keywords": ["PyTorch", "TensorFlow", "LangChain and LangGraph", "Hugging Face Transformers", "Scikit-learn", "Docker", "Streamlit"]
+      "keywords": [
+        "PyTorch",
+        "TensorFlow",
+        "LangChain and LangGraph",
+        "Hugging Face Transformers",
+        "Scikit-learn",
+        "Pydantic AI",
+        "FastAPI",
+        "Docker",
+        "Streamlit"
+      ]
     },
     {
       "name": "Platforms",
-      "keywords": ["IBM Watson X", "Microsoft Azure", "AWS"]
+      "keywords": ["IBM watsonx", "Microsoft Azure", "AWS"]
     }
   ],
   "languages": [
@@ -197,6 +207,40 @@
     {
       "name": "AI Research",
       "keywords": ["ML Model Optimization", "Efficient AI Systems", "Multi-Agent Systems", "LLM Applications"]
+    }
+  ],
+  "projects": [
+    {
+      "name": "RiskLens, Meta Global AI Developer Hackathon",
+      "date": "2026-11",
+      "url": "https://github.com/selcuksntrk/risklens",
+      "summary": "Turns a one-minute phone video of a room into earthquake hazard findings with frame-level evidence and FEMA E-74 linked next steps.",
+      "highlights": [
+        "Multi-model pipeline: Muse Spark 1.3 planning and surveying, SAM 3.1 object tracking, source-checked recommendations",
+        "Found 13 of 14 hazards planted in advance across three test rooms, with no false alarms on control items"
+      ]
+    },
+    {
+      "name": "IaC-SecFix, AMD Developer Hackathon",
+      "date": "2026-05",
+      "url": "https://github.com/selcuksntrk/selcuksntrk-iac-secfix",
+      "summary": "Scanner-verified Infrastructure-as-Code remediation agent for Terraform and Kubernetes.",
+      "highlights": [
+        "Fine-tuned Qwen LoRA model served with vLLM generates minimal security patches, re-validated with Checkov",
+        "Typed Pydantic AI agents, deterministic graph control plane, and human approval before any change"
+      ]
+    },
+    {
+      "name": "ContractGuard, IBM Bob Hackathon 2026",
+      "date": "2026-05",
+      "url": "https://github.com/selcuksntrk/contractguard-ibm-bob",
+      "summary": "Automated API contract drift detection between code and OpenAPI specifications, built with IBM Bob."
+    },
+    {
+      "name": "Borusan AutoInsight, Borusan AutoHack",
+      "date": "2023-12",
+      "url": "https://github.com/selcuksntrk/borusan-autohack",
+      "summary": "RAG chatbot answering automotive specification questions from PDF documents, with TruLens-based answer evaluation."
     }
   ]
 }
