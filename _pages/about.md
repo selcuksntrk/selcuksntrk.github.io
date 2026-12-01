@@ -28,6 +28,6 @@ latest_posts:
   limit: 3 # leave blank to include all the blog posts
 ---
 
-I'm an AI/ML Engineer at IBM Expert Labs, building intelligent systems that understand context, adapt to data, and solve practical problems. My background in Physics and Computer Science shapes how I work: with scientific curiosity, strong engineering habits, and a focus on systems that can move beyond prototypes.
+I'm an AI/ML Engineer at IBM Expert Labs, building intelligent systems that understand context, adapt to data, and solve practical problems. My background in Physics and Computer Science shapes how I work: with scientific curiosity, strong engineering habits, and a focus on systems that can move beyond prototypes. I'm also pursuing an MSc in Computer Science at Ege University.
 
-My work spans LLM and RAG applications, AI agents and multi-agent systems, computer vision, NLP, deep learning, predictive intelligence, and production ML workflows. I'm especially interested in efficient AI: faster, smaller, and more resource-aware systems that still deliver strong performance. My current focus is practical agents, RAG systems, inference optimization, and reliable ML systems for real-world use.
+My work spans LLM and RAG applications, AI agents and multi-agent systems, computer vision, NLP, deep learning, and production ML workflows. I'm especially interested in efficient AI: understanding where inference time actually goes, from matrix-multiply kernels and roofline analysis to quantization and LLM serving, and building systems that are faster, smaller, and still reliable.
