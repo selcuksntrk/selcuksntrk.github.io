@@ -4,5 +4,8 @@ github_users:
 repo_description_lines_max: 2
 
 github_repos:
+  - selcuksntrk/gemm-from-scratch
+  - selcuksntrk/roofline-analyst
+  - selcuksntrk/risklens
+  - selcuksntrk/selcuksntrk-iac-secfix
   - selcuksntrk/p_mage_ai_agent
-  - selcuksntrk/PCA-with-Numpy
