@@ -77,7 +77,6 @@ docker compose down
 Keep these workflows aligned when changing starter behavior:
 
 - `unit-tests.yml`
-- `visual-regression.yml`
 - `upgrade-check.yml`
 - `deploy.yml`
 
