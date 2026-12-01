@@ -36,7 +36,7 @@ _Updated September 2026._
 
 There are three main categories of machine learning systems:
 
-- **Supervision modes**: supervised, unsupervised, and reinforcement learning
+- **Supervision modes**: supervised, semi-supervised, self-supervised, unsupervised, and reinforcement learning
 - **Learning modes**: online learning and batch learning
 - **Inference types**: instance-based and model-based learning
 
@@ -49,6 +49,8 @@ flowchart TB
   ML --> L["Learning mode<br/>when it is taught"]
   ML --> I["Inference type<br/>how it generalizes"]
   S --> S1["Supervised"]
+  S --> S4["Semi-supervised"]
+  S --> S5["Self-supervised"]
   S --> S2["Unsupervised"]
   S --> S3["Reinforcement"]
   L --> L1["Batch / offline"]
@@ -151,6 +153,27 @@ Two cautions about reading those numbers. First, confidence is not correctness: 
 > a model that labels every transaction "legitimate" scores 99% accuracy and catches
 > zero fraud. For imbalanced problems, read precision, recall, and the confusion
 > matrix instead.
+{: .block-warning }
+
+<!-- prettier-ignore-end -->
+
+---
+
+## Semi-Supervised and Self-Supervised Learning
+
+Between fully labeled and fully unlabeled data sits the situation most teams are actually in: a small labeled set and a large pile of raw data.
+
+**Semi-supervised learning** uses both. A common approach trains on the labeled examples, lets that model label the unlabeled samples it is most confident about, and retrains on the combined set. A photo app that asks you to name one person and then finds that face across thousands of photos relies on this idea.
+
+**Self-supervised learning** goes further and creates the labels from the data itself: hide part of the input and train the model to predict it. Reading "The cat sat on the \_\_\_", a language model learns to predict "mat". The next word in real text is the label, so no human has to write one. This is how large language models are pretrained on enormous amounts of text before being adapted to specific tasks with much smaller labeled datasets.
+
+<!-- prettier-ignore-start -->
+
+> **Warning**
+>
+> Confident is not the same as correct. When a model labels data for its own
+> training, its mistakes get reinforced, not corrected. Keep a human-labeled
+> validation set the model never labels for itself.
 {: .block-warning }
 
 <!-- prettier-ignore-end -->
