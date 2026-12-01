@@ -21,7 +21,7 @@ A model gives a convincing answer in a demo. Then a customer asks the same kind 
 
 Imagine a support assistant answering this question: “Can I return an item I bought 45 days ago?” The store has extended its return window from 30 to 60 days, but the assistant still reads the old policy. It explains that outdated policy clearly and confidently.
 
-This is a fictional example, but it exposes the question this article explores: **what has to work around a model before people can depend on its output?**
+The example is fictional, but the question is real: **what has to work around a model before people can depend on its output?**
 
 My [Introduction to Machine Learning]({% post_url 2024-10-13-introduction-to-machine-learning %}) covered how models learn and generalize. Here, we follow the next step: connecting a model to real data, real users, and an ongoing service. You do not need experience running AI infrastructure to follow the example.
 
@@ -88,7 +88,7 @@ This suggests a concrete debugging order. If the answer says 30 days, inspect th
 
 There is a related problem in predictive ML: live inputs may differ from the examples used for development. A classifier trained on formal email messages might later receive short, informal chat messages. This is a **distribution shift**: the kinds of inputs, outputs, or relationships between them differ.
 
-The WILDS benchmark documents performance drops under real-world shifts across settings such as hospitals and camera locations. It supports the need to test beyond a convenient development dataset; it does not measure the support assistant in this article. [Koh et al., 2021](https://proceedings.mlr.press/v139/koh21a.html)
+The WILDS benchmark documents performance drops under real-world shifts across settings such as hospitals and camera locations, a strong reason to test beyond a convenient development dataset. [Koh et al., 2021](https://proceedings.mlr.press/v139/koh21a.html)
 
 A change in input patterns is a reason to investigate. It does not establish that accuracy fell or that retraining is the right repair. A broken parser, an outdated index, and a model that no longer fits its task require different interventions.
 
@@ -114,7 +114,7 @@ Keep tests for individual components because they help locate failures. Also run
 
 Include ordinary questions and cases that challenge the assumptions: an old order, an ambiguous purchase date, a missing policy, a question in another supported language, and a request for somebody else’s order. Review those groups separately so a large number of easy questions does not hide a weak area.
 
-RAG also needs tests for how the model uses retrieved text. In _Lost in the Middle_, Liu and colleagues found that answer quality depended on where relevant information appeared in the context for the models and tasks they studied. This is a reason to test document selection and arrangement, rather than assume that adding more text guarantees a better answer. It is not a universal result about every current model. [Liu et al., 2024](https://aclanthology.org/2024.tacl-1.9/)
+RAG also needs tests for how the model uses retrieved text. In _Lost in the Middle_, Liu and colleagues found that answer quality depended on where relevant information appeared in the context for the models and tasks they studied. This is a reason to test document selection and arrangement, rather than assume that adding more text guarantees a better answer. [Liu et al., 2024](https://aclanthology.org/2024.tacl-1.9/)
 
 For a small initial test set, people can inspect answers against the source passages. Automated checks can then take over clearly specified parts. Any automated judge used for harder judgments should itself be checked against human-reviewed examples; otherwise the evaluation introduces another unverified decision.
 
@@ -130,7 +130,7 @@ For a streaming assistant, distinguish the first visible text from the completed
 
 Cost also extends beyond one model invocation. Count the paid or provisioned work used by the request: model calls, retrieval, retries, and relevant operating costs. Track human handling separately or include it with an explicit accounting rule.
 
-Suppose an assistant makes cheaper individual calls but often needs several attempts and a support handoff. A comparison based only on cost per call misses that work. A useful additional measure is total cost over a period divided by successfully completed tasks, with “success” defined in advance. This is an accounting choice for the application, not a benchmark result.
+Suppose an assistant makes cheaper individual calls but often needs several attempts and a support handoff. A comparison based only on cost per call misses that work. A useful additional measure is total cost over a period divided by successfully completed tasks, with “success” defined in advance.
 
 The practical goal is to choose an acceptable combination of answer quality, response time, and cost for the task. Those budgets apply across the components, a design issue also discussed in the Berkeley article on compound systems. [Zaharia et al., 2024](https://bair.berkeley.edu/blog/2024/02/18/compound-ai-systems/)
 
@@ -154,13 +154,39 @@ Once people use the assistant, its operators need to understand both whether it 
 
 Operational measurements reveal failed calls, slow requests, and overloaded resources. Content review answers a different question: did the customer receive correct guidance? A service can return a technically successful response containing the wrong answer.
 
-For the fictional 30-day answer, a useful request record would identify the model version, instruction version, retrieved policy IDs and versions, timings, and outcome of the application checks. This lets an operator distinguish an obsolete document from a bad interpretation.
+For the fictional 30-day answer, a useful request record would identify the model version, instruction version, retrieved policy IDs and versions, timings, and outcome of the application checks. This lets an operator distinguish an obsolete document from a bad interpretation. A record for the wrong answer might look like this:
+
+```json
+{
+  "request_id": "req_7f3a",
+  "model_version": "assistant-model-2026-08",
+  "prompt_version": "returns-v12",
+  "retrieval": {
+    "index_version": "policies-2026-07-15",
+    "policy_ids": ["returns-policy@v3"]
+  },
+  "timings_ms": {
+    "auth_and_order": 120,
+    "retrieval": 85,
+    "model": 1840,
+    "checks": 15,
+    "total": 2060
+  },
+  "checks": {
+    "format": "pass",
+    "cited_ids_retrieved": "pass"
+  },
+  "outcome": "answered"
+}
+```
+
+Every check passed, and the answer was still wrong. The record shows why: the index predates the policy change, so the model faithfully explained version 3, the 30-day rule. The fix belongs in document ingestion, not in the model or the prompt.
 
 Record only what is needed for that investigation. Order details and customer messages may be sensitive; access restrictions and retention limits apply to diagnostic records too. The _ML Test Score_ explicitly includes privacy controls for data pipelines and monitoring for changes in prediction quality. [Breck et al., 2017](https://research.google/pubs/the-ml-test-score-a-rubric-for-ml-production-readiness-and-technical-debt-reduction/)
 
 Version the parts that can change behavior. Depending on the application, these include the model, input preparation, instructions, retrieval configuration, document collection, and application rules. Keeping the same model does not mean the same system is running.
 
-Before introducing a change broadly, evaluate it on the saved cases. Where the risk permits, use a **canary release**: expose a limited portion of live traffic to the change, compare it with the existing version, and decide whether to continue. Google’s SRE workbook describes this as a way to discover release problems while limiting exposure. [Warner and Davidovič et al., 2018](https://sre.google/workbook/canarying-releases/)
+Before introducing a change broadly, evaluate it on the saved cases. Where the risk permits, use a **canary release**: expose a limited portion of live traffic to the change, compare it with the existing version, and decide whether to continue. Google’s SRE workbook describes this as a way to discover release problems while limiting exposure. [Warner & Davidovič, 2018](https://sre.google/workbook/canarying-releases/)
 
 Plan how to stop or reverse the change, and assign someone to respond when the checks fail. Restoring an older application version is useful only if its dependencies still work and its behavior remains acceptable. Restoring an obsolete return policy would not be a successful recovery.
 
@@ -178,7 +204,7 @@ In the support example, that means being able to explain why the assistant answe
 
 ## References
 
-Research papers, an expert perspective, and engineering guidance serve different purposes here. None of them is presented as a measured evaluation of the fictional support assistant. Links and publication details were checked on 12 September 2026.
+Links and publication details were checked on 12 September 2026.
 
 1. D. Sculley, Gary Holt, Daniel Golovin, Eugene Davydov, Todd Phillips, Dietmar Ebner, Vinay Chaudhary, Michael Young, Jean-François Crespo, and Dan Dennison. **Hidden Technical Debt in Machine Learning Systems.** _Advances in Neural Information Processing Systems 28_, 2015, pp. 2503–2511. [Google Research record](https://research.google/pubs/hidden-technical-debt-in-machine-learning-systems/) · [Paper](https://proceedings.neurips.cc/paper_files/paper/2015/file/86df7dcfd896fcaf2674f757a2463eba-Paper.pdf).
 
