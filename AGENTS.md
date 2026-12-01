@@ -6,6 +6,7 @@
 
 - Start with `.github/copilot-instructions.md` for architecture, ownership boundaries, and CI expectations.
 - Use `docs/BOUNDARIES.md` as the source of truth for starter-vs-plugin ownership.
+- Before writing or editing site prose (posts, project pages, about, CV), follow `docs/WRITING_STYLE.md`. Never use em dashes, and use colons only when truly necessary.
 - Use `.agents/skills/al-folio-bootstrap/SKILL.md` for new-site setup tasks.
 - Use `.agents/skills/al-folio-v1-migration/SKILL.md` for customized fork migrations.
 - `.codex/skills` and `.claude/skills` are symlinks to `.agents/skills` for agent-specific discovery.

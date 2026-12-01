@@ -6,6 +6,8 @@ Use it when drafting, reviewing, or converting blog posts for Selcuk Senturk's s
 
 ## Site Voice
 
+Prose style (voice, structure, accuracy, and patterns to avoid) is defined in [WRITING_STYLE.md](WRITING_STYLE.md). Follow it for every post; the notes below are a short summary.
+
 - Audience: AI/ML engineers, data scientists, software engineers, and computer science learners.
 - Tone: practical, clear, technically serious, and approachable.
 - Best post shape: explain the concept, motivate why it matters, show a concrete example, then give implementation details or next steps.
@@ -481,6 +483,7 @@ Before publishing:
 - Images have useful captions and stable local paths.
 - External links are relevant.
 - No demo images, demo repos, or placeholder text remain.
+- The text passes the "Before publishing" checks in [WRITING_STYLE.md](WRITING_STYLE.md).
 
 ## Demo Source Files
 
