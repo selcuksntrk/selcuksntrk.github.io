@@ -6,6 +6,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 The import above (`AGENTS.md`, which itself defers to `.github/copilot-instructions.md` and `docs/BOUNDARIES.md`) is the canonical short entry point: ownership boundaries, the validated command set, and PR-routing rules. Keep `AGENTS.md` short and ecosystem-neutral — put Claude-specific or longer-form guidance here instead. Everything below is the cross-repo "big picture" that those files assume but don't spell out.
 
+## Writing site content
+
+Before drafting or editing any prose on the site (posts in `_posts`, project pages, the about page, CV text), read and follow `docs/WRITING_STYLE.md`. It is the single source of truth for voice, structure, accuracy, and the patterns that make text read as machine-generated. Use `docs/BLOG_AUTHORING_KNOWLEDGEBASE.md` for post mechanics (front matter, math, diagrams, code blocks). Do not add an "AI assistance" disclosure note to posts. Two punctuation rules are strict: never use em dashes (—), and use colons only when truly necessary (prefer a comma or a period).
+
 ## What this repo is
 
 `al-folio` v1.x is a **thin Jekyll starter**, not a theme. It owns only: starter wiring (`Gemfile`, `_config.yml`, `_data/featured_plugins.yml`), example content (`_pages`, `_posts`, `_projects`, `_news`, `_teachings`, `_books`, `_bibliography`), docs (`docs/`), cross-gem integration tests (`test/integration_*.sh`), and visual/parity tests (`test/visual/`). **All runtime, layouts, includes, Sass, tags, filters, and feature JS live in versioned gems**, published independently on RubyGems. `docs/BOUNDARIES.md` is the authoritative area→gem ownership table.
