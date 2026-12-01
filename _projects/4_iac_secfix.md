@@ -6,7 +6,6 @@ img:
 importance: 4
 category: AI/ML
 github: https://github.com/selcuksntrk/selcuksntrk-iac-secfix
-github_stars: selcuksntrk/selcuksntrk-iac-secfix
 ---
 
 IaC-SecFix scans Terraform and Kubernetes configurations, generates minimal security patches with a fine-tuned Qwen LoRA model, and re-validates every patch with the Checkov scanner. It never applies infrastructure changes itself: patches stay as artifacts for human review.

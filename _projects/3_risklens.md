@@ -6,7 +6,6 @@ img:
 importance: 3
 category: AI/ML
 github: https://github.com/selcuksntrk/risklens
-github_stars: selcuksntrk/risklens
 ---
 
 I live in Istanbul, where an earthquake is a question of when. RiskLens turns a one-minute phone video of a room into a list of things that could fall, tip over, or block the way out, and links each finding to next steps from FEMA E-74 guidance.

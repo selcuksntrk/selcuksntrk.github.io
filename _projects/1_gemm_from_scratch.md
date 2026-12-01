@@ -6,7 +6,6 @@ img:
 importance: 1
 category: AI/ML
 github: https://github.com/selcuksntrk/gemm-from-scratch
-github_stars: selcuksntrk/gemm-from-scratch
 ---
 
 General matrix multiplication (GEMM) is the operation underneath most neural network layers. This project implements it from scratch in C++20 and explains every optimization from hardware first principles. The goal is not to beat BLAS; it is to understand why each step helps, or does not.

@@ -6,7 +6,6 @@ img:
 importance: 2
 category: AI/ML
 github: https://github.com/selcuksntrk/roofline-analyst
-github_stars: selcuksntrk/roofline-analyst
 ---
 
 The roofline model answers a practical inference question: is this layer limited by memory bandwidth or by compute? Roofline Analyst measures the CPU's limits in C++20, profiles PyTorch modules in Python, and plots each layer against those limits.

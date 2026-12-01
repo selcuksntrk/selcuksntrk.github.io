@@ -6,7 +6,6 @@ img:
 importance: 5
 category: AI/ML
 github: https://github.com/selcuksntrk/p_mage_ai_agent
-github_stars: selcuksntrk/p_mage_ai_agent
 ---
 
 _An early project from 2024, built on the model generation available at the time._
