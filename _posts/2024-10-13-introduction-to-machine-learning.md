@@ -16,7 +16,9 @@ mermaid:
 
 Machine learning is usually introduced as a list of algorithms. That is the wrong place to start. Algorithms are easy to look up. What is harder, and what actually decides whether a project works, is knowing what kind of problem you have, what kind of system fits it, and what tends to go wrong along the way.
 
-This post covers that foundation. It is the first in a series that builds toward designing and training models for real problems.
+This post covers that foundation.
+
+_Updated September 2026._
 
 <!-- prettier-ignore-start -->
 
@@ -73,7 +75,7 @@ Placed on the three axes, that system is:
 
 ## Supervised Learning
 
-The most common learning mode is supervised learning. This means training the system with data that contains the desired solution. These solutions are called **labels**.
+The most common supervision mode is supervised learning. This means training the system with data that contains the desired solution. These solutions are called **labels**.
 
 An example of labeled data could be an image of a car, which is the input data, and its assigned car model, which is the label. After a machine learning system is trained on data and labels, it can take a new image and output its predicted label. The metrics used to measure the system's ability to assign correct labels vary by problem, and they are just as important as the training process itself.
 
@@ -190,7 +192,7 @@ X_small = reducer.fit_transform(X)
 print(reducer.explained_variance_ratio_.sum())  # how much signal survived
 ```
 
-Reducing dimensions speeds up training, shrinks memory use, and often improves accuracy by removing noise. It also makes data visualizable, which is frequently how you first notice that two of your classes are hopelessly entangled.
+Reducing dimensions speeds up training, shrinks memory use, and can improve accuracy by removing noise, though it can just as easily discard signal the model needed. It also makes data visualizable, which is frequently how you first notice that two of your classes are hopelessly entangled.
 
 None of these three are only for unlabeled problems. Unsupervised learning is also used as a complement to supervised learning: it can help explore data, even pre-labeled data, and reveal groupings or patterns that may have gone unnoticed.
 
@@ -221,6 +223,7 @@ flowchart LR
 The agent is designed to improve itself by adjusting action parameters and aiming to achieve a larger reward. The model changes its behavior to optimize for the highest reward. The rule it follows when choosing an action is called its **policy**, and training is the search for a policy that maximizes reward accumulated over time rather than reward collected right now.
 
 ```python
+# Pseudocode: real libraries such as Gymnasium return a few more values.
 state = env.reset()
 
 for step in range(max_steps):
@@ -262,7 +265,7 @@ Fortunately, this training method can be automated. For example, a team might ch
 
 ### Online Learning
 
-If you need a system that responds quickly to change, such as fraud detection or cyber attack detection, online learning can be a better solution. In online learning, the system is trained sequentially by taking small groups of data called **mini-batches** as input. Learning from new data is cheap and fast because the system updates as data arrives.
+If you need a system that responds quickly to change, such as fraud detection or cyber attack detection, online learning can be a better solution. In online learning, the system is trained sequentially by taking small groups of data called **mini-batches** as input. Learning from new data is cheap and fast because the system updates as data arrives. Mini-batches are not unique to online learning: offline training of neural networks also processes data in mini-batches. The difference is that an online system keeps learning from new data after deployment instead of being retrained from scratch.
 
 ```python
 from sklearn.linear_model import SGDClassifier
@@ -364,7 +367,7 @@ Two different answers, 6.2 and 6.75, from the same four points. Neither is wrong
 | Adding new data | Just append it           | Usually requires retraining        |
 | Typical example | k-nearest neighbors      | Linear regression, neural networks |
 
-A machine learning model can contain tens of thousands or even millions of parameters. Training those parameters requires computational power, and improving the model training process is an important research and engineering topic. That cost is also why model-based systems dominate in production: you pay once during training, then every prediction is cheap.
+A machine learning model can contain anywhere from a handful of parameters to millions, and today's large language models have billions or more. Training those parameters requires computational power, and improving the model training process is an important research and engineering topic. That cost is also why model-based systems dominate in production: you pay once during training, then every prediction is cheap.
 
 ---
 
@@ -378,7 +381,7 @@ Even simple problems can require thousands of examples. Complex problems like im
 
 Various organizations are moving toward open data platforms to share datasets and enable applications that would otherwise be difficult to build.
 
-The labeling issue is also important. Services like CloudFactory or AWS Mechanical Turk try to meet this need by bringing together organizations that need data labeling and people who can label that data. Such services have limitations, including labeling accuracy and completion time.
+The labeling issue is also important. Services like CloudFactory or Amazon Mechanical Turk try to meet this need by bringing together organizations that need data labeling and people who can label that data. Such services have limitations, including labeling accuracy and completion time. Increasingly, teams also use large language models to produce first-pass labels and have people review a sample. That is faster, but the model's mistakes become your training data unless the review is taken seriously.
 
 When data is genuinely scarce, **transfer learning** is often the practical answer. Instead of training from nothing, you start from a model already trained on a large general dataset and adapt it to your task with a much smaller one. A great deal of applied computer vision and NLP works this way.
 
@@ -440,12 +443,12 @@ The balance between model complexity, amount of data, and task difficulty is one
 
 To find that balance you need to measure it, which means splitting the data before training: a **training set** to learn parameters, a **validation set** to compare models and tune settings, and a **test set** touched only once, at the end, to estimate real performance. Comparing the first two errors tells you which failure you have:
 
-| Training error | Validation error | Diagnosis    | What to try                                              |
-| -------------- | ---------------- | ------------ | -------------------------------------------------------- |
-| High           | High             | Underfitting | A larger model, better features, longer training         |
-| Low            | High             | Overfitting  | More data, regularization, a simpler model, augmentation |
-| Low            | Low              | Good fit     | Ship it, then monitor it                                 |
-| High           | Low              | Suspicious   | Check the split, look for leakage or a bug               |
+| Training error | Validation error | Diagnosis    | What to try                                                                                                          |
+| -------------- | ---------------- | ------------ | -------------------------------------------------------------------------------------------------------------------- |
+| High           | High             | Underfitting | A larger model, better features, longer training                                                                     |
+| Low            | High             | Overfitting  | More data, regularization, a simpler model, augmentation                                                             |
+| Low            | Low              | Good fit     | Ship it, then monitor it                                                                                             |
+| High           | Low              | Suspicious   | Check the split and look for a bug; dropout or heavy augmentation, which only run during training, can also cause it |
 
 When data is limited, **cross-validation** gives a more reliable reading than a single split: the training data is divided into k parts, the model is trained k times holding out a different part each round, and the scores are averaged.
 
@@ -477,4 +480,4 @@ We have seen how machine learning models can be classified, and we have introduc
 
 If you keep three things from this post, make them these. First, describe a system by its supervision mode, learning mode, and inference type before you reach for an algorithm name. Second, most failures are data failures, not model failures. Third, the gap between training and validation performance is the single most informative number you will look at.
 
-In the continuation of this series, we will build the technical foundation needed to create machine learning models. We will start with mathematical concepts and continue by examining the architectures of machine learning models. The ultimate goal is to gain the ability to build AI models for real problems.
+A trained model is also only the start. What it takes to turn one into a dependable product, with live data, evaluation, latency, cost, and operations, is the subject of [From ML Models to AI Systems]({% post_url 2026-09-12-from-ml-models-to-ai-systems %}).
